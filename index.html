@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+    h2 { text-align: center; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background: darkblue; }
+    .error { color: red; font-size: 14px; }
+    .success { color: green; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration Form</h2>
+    <form id="regForm">
+      <label>Full Name:</label>
+      <input type="text" id="name" />
+      <div id="nameError" class="error"></div>
+
+      <label>Email:</label>
+      <input type="email" id="email" />
+      <div id="emailError" class="error"></div>
+
+      <label>Phone Number:</label>
+      <input type="text" id="phone" />
+      <div id="phoneError" class="error"></div>
+
+      <label>Password:</label>
+      <input type="password" id="password" />
+      <div id="passError" class="error"></div>
+
+      <button type="submit">Register</button>
+    </form>
+    <div id="successMsg" class="success"></div>
+  </div>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Clear previous errors
+      document.getElementById("nameError").innerText = "";
+      document.getElementById("emailError").innerText = "";
+      document.getElementById("phoneError").innerText = "";
+      document.getElementById("passError").innerText = "";
+      document.getElementById("successMsg").innerText = "";
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      let valid = true;
+
+      // Name validation
+      if (name === "") {
+        document.getElementById("nameError").innerText = "Full name is required";
+        valid = false;
+      }
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        valid = false;
+      }
+
+      // Phone validation
+      if (!/^\d{10}$/.test(phone)) {
+        document.getElementById("phoneError").innerText = "Phone must be 10 digits";
+        valid = false;
+      }
+
+      // Password validation
+      if (password.length < 6) {
+        document.getElementById("passError").innerText = "Password must be at least 6 characters";
+        valid = false;
+      }
+
+      // Success message
+      if (valid) {
+        document.getElementById("successMsg").innerText = "Form successfully submitted!";
+        document.getElementById("regForm").reset();
+      }
+    });
+  </script>
+</body>
+</html>
